@@ -1,0 +1,17 @@
+[1mdiff --git a/src/main/resources/application.properties b/src/main/resources/application.properties[m
+[1mindex a05e69c..810aceb 100644[m
+[1m--- a/src/main/resources/application.properties[m
+[1m+++ b/src/main/resources/application.properties[m
+[36m@@ -34,9 +34,9 @@[m [mspringdoc.swagger-ui.path=/swagger-ui.html[m
+ # Security[m
+ spring.security.enabled=true[m
+ [m
+[31m-# Razorpay Configuration[m
+[31m-razorpay.key.id=rzp_live_AEcWKhM01jAKqu[m
+[31m-razorpay.key.secret=N89cllTVPqHC6CzDCXHlZhxM[m
+[32m+[m[32m# Razorpay Configuration (Test Keys for Development)[m
+[32m+[m[32mrazorpay.key.id=rzp_test_v0oLerNqSI17tx[m
+[32m+[m[32mrazorpay.key.secret=5KaBYm79HSDybhiCZqO6K02H[m
+ [m
+ # Actuator configuration[m
+ management.endpoints.web.exposure.include=health,info,metrics[m

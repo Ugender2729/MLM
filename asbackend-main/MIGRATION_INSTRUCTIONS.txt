@@ -1,0 +1,92 @@
+🗄️ DATABASE MIGRATION - Rewards Required Referrals
+====================================================
+
+WHAT WE NEED TO DO:
+1. Add 'required_referrals' column to rewards table
+2. Update existing rewards with referral requirements
+3. Verify the changes
+
+MIGRATION OPTIONS:
+==================
+
+Option 1: Using Database Management Tool (RECOMMENDED)
+-------------------------------------------------------
+1. Open phpMyAdmin, MySQL Workbench, or your preferred database tool
+2. Select your database
+3. Go to SQL tab/query editor
+4. Copy and paste the SQL below
+5. Execute the script
+
+Option 2: Using Command Line
+-----------------------------
+1. Open command prompt or PowerShell as Administrator
+2. Run: mysql -u your_username -p your_database_name
+3. Copy and paste the SQL below
+4. Press Enter to execute
+
+Option 3: Using XAMPP/WAMP Control Panel
+-----------------------------------------
+1. Open XAMPP/WAMP control panel
+2. Start MySQL service
+3. Open phpMyAdmin from the control panel
+4. Select your database and run the SQL below
+
+SQL MIGRATION SCRIPT:
+=====================
+
+-- Add required_referrals column to rewards table
+ALTER TABLE rewards ADD COLUMN required_referrals INT DEFAULT NULL;
+
+-- Update existing rewards with appropriate referral requirements
+UPDATE rewards SET required_referrals = 1 WHERE reward_name = 'Earbuds';
+UPDATE rewards SET required_referrals = 2 WHERE reward_name = 'Watch';
+UPDATE rewards SET required_referrals = 3 WHERE reward_name = 'TAB';
+UPDATE rewards SET required_referrals = 4 WHERE reward_name = 'Smart Watch';
+UPDATE rewards SET required_referrals = 5 WHERE reward_name = 'Camera';
+UPDATE rewards SET required_referrals = 6 WHERE reward_name = 'Royal Enfield';
+UPDATE rewards SET required_referrals = 7 WHERE reward_name = 'MacBook';
+UPDATE rewards SET required_referrals = 8 WHERE reward_name = '2BHK';
+
+-- Verify the updates
+SELECT reward_id, reward_name, reward_value, required_referrals 
+FROM rewards 
+ORDER BY required_referrals ASC;
+
+WHAT THIS WILL DO:
+==================
+• Add 'required_referrals' column to rewards table
+• Set Earbuds → 1 referral
+• Set Watch → 2 referrals
+• Set TAB → 3 referrals
+• Set Smart Watch → 4 referrals
+• Set Camera → 5 referrals
+• Set Royal Enfield → 6 referrals
+• Set MacBook → 7 referrals
+• Set 2BHK → 8 referrals
+
+AFTER MIGRATION:
+================
+1. Test admin panel: https://asmlm-production.up.railway.app/rewards
+2. Verify existing rewards show referral requirements
+3. Try adding new rewards with referral requirements
+4. Test the tier mapping functionality
+
+IMPORTANT NOTES:
+================
+• Make sure you have a backup of your database before running the migration
+• The migration is safe and only adds a new column
+• If you get an error about column already existing, that's fine - it means it's already applied
+
+TROUBLESHOOTING:
+================
+If you encounter any issues, check:
+• Database connection is working
+• You have proper permissions
+• The 'rewards' table exists
+
+NEED HELP?
+===========
+If you need assistance, provide:
+• The specific error message you're seeing
+• Which database tool you're using
+• Your database connection details (without passwords)

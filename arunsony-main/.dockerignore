@@ -1,0 +1,25 @@
+node_modules
+.expo
+dist
+web-build
+.git
+.gitignore
+README.md
+.env
+.env.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+*.pem
+*.tsbuildinfo
+android
+ios
+.expo-shared
+*.md
+!README.md
+# Include APK files and download page
+!apks/
+!apks/*.apk
+!apks/*.html
+

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CQ Wealth - Download APK</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: white;
+            font-weight: bold;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .apk-list {
+            margin: 30px 0;
+        }
+        
+        .apk-item {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+        
+        .apk-item:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+        
+        .apk-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+        
+        .apk-info {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .download-btn:active {
+            transform: translateY(0);
+        }
+        
+        .instructions {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 30px;
+            text-align: left;
+        }
+        
+        .instructions h3 {
+            color: #856404;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .instructions ol {
+            color: #856404;
+            padding-left: 20px;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        
+        .no-apk {
+            color: #666;
+            padding: 40px 20px;
+            font-size: 16px;
+        }
+        
+        .back-link {
+            margin-top: 20px;
+            display: inline-block;
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">CQ</div>
+        <h1>CQ Wealth</h1>
+        <p class="subtitle">Download Android App</p>
+        
+        <div class="apk-list" id="apkList">
+            <div class="no-apk">
+                <p>No APK files available at the moment.</p>
+                <p style="margin-top: 10px; font-size: 14px; color: #999;">
+                    Please check back later or contact support.
+                </p>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3>📱 Installation Instructions:</h3>
+            <ol>
+                <li>Download the APK file to your Android device</li>
+                <li>Go to Settings → Security → Enable "Unknown Sources"</li>
+                <li>Open the downloaded APK file</li>
+                <li>Follow the installation prompts</li>
+            </ol>
+        </div>
+        
+        <a href="/" class="back-link">← Back to App</a>
+    </div>
+    
+    <script>
+        // Auto-detect APK files and create download links
+        async function loadApkFiles() {
+            try {
+                // List of available APK files
+                const apkFiles = [
+                    { 
+                        name: 'CQ-Wealth-v1.0.0-production.apk', 
+                        version: '1.0.0', 
+                        size: '71.27 MB',
+                        type: 'Production'
+                    }
+                ];
+                
+                const apkList = document.getElementById('apkList');
+                
+                if (apkFiles.length === 0) {
+                    // Keep the "no APK" message
+                    return;
+                }
+                
+                apkList.innerHTML = apkFiles.map(apk => `
+                    <div class="apk-item">
+                        <div class="apk-name">${apk.name}</div>
+                        <div class="apk-info">
+                            Version: ${apk.version} | Size: ${apk.size}
+                        </div>
+                        <a href="/apks/${apk.name}" class="download-btn" download>
+                            Download APK
+                        </a>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading APK files:', error);
+            }
+        }
+        
+        // Load APK files on page load
+        loadApkFiles();
+    </script>
+</body>
+</html>
+

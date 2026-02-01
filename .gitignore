@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+target/
+build/
+dist/
+*.class
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# APK / binaries
+*.apk
+**/apks/
+
+# Env / secrets
+.env
+.env.local
+*.pem
